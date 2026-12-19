@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import suppress
 from pathlib import PurePosixPath
 from typing import TYPE_CHECKING, cast
-
+import inspect
 from deepagents.backends.protocol import (
     FILE_NOT_FOUND,
     INVALID_PATH,
@@ -125,14 +125,12 @@ class MicrosandboxSandbox(BaseSandbox):
         if timeout < 0:
             msg = f"timeout must be non-negative, got {timeout}"
             raise ValueError(msg)
-        # v0.6.12 exposes an awaitable property at runtime even though its stub
-        # declares an async method; accept both forms across the supported range.
         name: object = sandbox.name
         if callable(name):
-            name_factory = cast("Callable[[], Awaitable[str]]", name)
-            sandbox_id = await name_factory()
-        else:
-            sandbox_id = await cast("Awaitable[str]", name)
+            name_factory = cast("Callable[[], str | Awaitable[str]]", name)
+            name = name_factory()
+
+        sandbox_id = await name if inspect.isawaitable(name) else name
         return cls(
             sandbox=sandbox,
             sandbox_id=sandbox_id,

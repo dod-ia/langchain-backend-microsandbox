@@ -2,8 +2,16 @@ version = 1
 revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
-    "python_full_version >= '3.14'",
-    "python_full_version < '3.14'",
+    "python_full_version >= '3.14' and sys_platform != 'linux'",
+    "python_full_version >= '3.14' and platform_machine != 'x86_64' and sys_platform == 'linux'",
+    "python_full_version >= '3.14' and platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "python_full_version < '3.14' and sys_platform != 'linux'",
+    "python_full_version < '3.14' and platform_machine != 'x86_64' and sys_platform == 'linux'",
+    "python_full_version < '3.14' and platform_machine == 'x86_64' and sys_platform == 'linux'",
+]
+required-markers = [
+    "platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "platform_machine == 'arm64' and sys_platform == 'darwin'",
 ]
 
 [[package]]
@@ -791,11 +799,12 @@ wheels = [
 
 [[package]]
 name = "langchain-backend-microsandbox"
-version = "0.1.0"
+version = "0.1.2"
 source = { editable = "." }
 dependencies = [
     { name = "deepagents" },
-    { name = "microsandbox" },
+    { name = "microsandbox", version = "0.8.5", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
+    { name = "microsandbox", version = "0.8.7", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'x86_64' or sys_platform != 'linux'" },
 ]
 
 [package.dev-dependencies]
@@ -809,7 +818,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "deepagents", specifier = ">=0.7.35,<0.8.0" },
-    { name = "microsandbox", specifier = ">=0.7.14,<0.8.0" },
+    { name = "microsandbox", specifier = ">=0.7.14,<0.9.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -955,14 +964,60 @@ wheels = [
 
 [[package]]
 name = "microsandbox"
-version = "0.7.14"
+version = "0.8.5"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "python_full_version < '3.14' and platform_machine == 'x86_64' and sys_platform == 'linux'",
+]
+dependencies = [
+    { name = "microsandbox-core", version = "0.8.5", source = { registry = "https://pypi.org/simple" } },
+]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/33/be/56bc32678e21f704db621d4056edecabaaf53b5eb9498af396ce67f3e5a4/microsandbox-0.7.14-cp310-abi3-macosx_14_0_arm64.whl", hash = "sha256:ff35b837d0fb2ac3c30bf1cc04a5487c7917709b039b81d0bc683b3661152ff9", size = 48674937, upload-time = "2026-11-08T15:22:51.682Z" },
-    { url = "https://files.pythonhosted.org/packages/b0/ff/18b99c6785386b454fea2e208f75220ed18d1f1ffe6c833eab09dd32efd3/microsandbox-0.7.14-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:6e3aeb494a8d86b35147135d3a629b8370007706639215bf4a0b07579bdb028f", size = 51887475, upload-time = "2026-11-08T15:22:55.725Z" },
-    { url = "https://files.pythonhosted.org/packages/4f/70/2ad10e47e79add89e38e9fb222360f199e9bd006ba0765e3846dc02dde8e/microsandbox-0.7.14-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:e1e18c1e0104f24f7f0932f03ae96ec97ac038a441db261c3240727fdd66f25e", size = 50091114, upload-time = "2026-11-08T15:22:59.391Z" },
-    { url = "https://files.pythonhosted.org/packages/83/e0/bd68d80da3d272fa289dfa9906fd7eabf2c232e384f5828fa9158d66ad90/microsandbox-0.7.14-cp310-abi3-win_amd64.whl", hash = "sha256:c755f962de01b4465e1b74ce8d0aff3890c2bec1da28bd2df393b23c0dc197d0", size = 46112024, upload-time = "2026-11-08T15:23:02.72Z" },
-    { url = "https://files.pythonhosted.org/packages/f1/ec/8f58447e88de19b0a84d085ea71e51e628e83278fc31669629dcd28390af/microsandbox-0.7.14-cp310-abi3-win_arm64.whl", hash = "sha256:687c764950ae5732707ddc5565b95c4fef7c8a328c3d30a68ceadfc574e09159", size = 48648390, upload-time = "2026-11-08T15:23:06.577Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/6d/85229870bd05899575624fbe017853aa8f939a34841ed0fcf425089f90c9/microsandbox-0.8.5-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:e640ece1906f3ef286eb38fa973b767ae899d26910d106dd76c4dc8e9dbc7205", size = 55790935, upload-time = "2026-12-14T20:07:23.155Z" },
+]
+
+[[package]]
+name = "microsandbox"
+version = "0.8.7"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and sys_platform != 'linux'",
+    "python_full_version >= '3.14' and platform_machine != 'x86_64' and sys_platform == 'linux'",
+    "python_full_version < '3.14' and sys_platform != 'linux'",
+    "python_full_version < '3.14' and platform_machine != 'x86_64' and sys_platform == 'linux'",
+]
+dependencies = [
+    { name = "microsandbox-core", version = "0.8.7", source = { registry = "https://pypi.org/simple" } },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/47/05/82703c7e73d2d5d1e69e6aa9a6513215267b08d8a124092da491a320c9e3/microsandbox-0.8.7-cp310-abi3-macosx_14_0_arm64.whl", hash = "sha256:bd5531770d2b4b4e1feac6a77dc69d28070723039337867302322f2aac455f3b", size = 53575671, upload-time = "2026-12-19T07:31:56.312Z" },
+]
+
+[[package]]
+name = "microsandbox-core"
+version = "0.8.5"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "python_full_version < '3.14' and platform_machine == 'x86_64' and sys_platform == 'linux'",
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5a/2f/e617a566095151d0f986dd1001b603843f78a258c69c2fcefd78118175b1/microsandbox_core-0.8.5-py3-none-any.whl", hash = "sha256:35c27933ec1af7b3cced0690c1803a175e70f661ba40fbcdab4f3f31c1041434", size = 44008, upload-time = "2026-12-11T08:56:05.867Z" },
+]
+
+[[package]]
+name = "microsandbox-core"
+version = "0.8.7"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and sys_platform != 'linux'",
+    "python_full_version >= '3.14' and platform_machine != 'x86_64' and sys_platform == 'linux'",
+    "python_full_version < '3.14' and sys_platform != 'linux'",
+    "python_full_version < '3.14' and platform_machine != 'x86_64' and sys_platform == 'linux'",
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ce/ae/8fa64d0bfe9a534ab18e3a09f2eb16398e0d95b28f4145869854096d6594/microsandbox_core-0.8.7-py3-none-any.whl", hash = "sha256:2d36cf040a0019d380cc9f2f668f0867a2629d8bbe483be3c61c903f67feb527", size = 44325, upload-time = "2026-12-19T07:31:30.351Z" },
 ]
 
 [[package]]

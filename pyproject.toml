@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-backend-microsandbox"
-version = "0.1.1"
+version = "0.1.2"
 description = "Microsandbox backend integration for DeepAgents and LangChain."
 readme = "README.md"
 license = "MIT"
@@ -14,7 +14,7 @@ authors = [{ name = "dod-ia"}]
 requires-python = ">=3.12"
 dependencies = [
     "deepagents>=0.7.35,<0.8.0",
-    "microsandbox>=0.7.14,<0.8.0",
+    "microsandbox>=0.7.14,<0.9.0",
 ]
 
 [project.urls]
@@ -22,6 +22,12 @@ Homepage = "https://github.com/dod-ia/langchain-backend-microsandbox"
 Repository = "https://github.com/dod-ia/langchain-backend-microsandbox"
 Issues = "https://github.com/dod-ia/langchain-backend-microsandbox/issues"
 Changelog = "https://github.com/dod-ia/langchain-backend-microsandbox/blob/main/CHANGELOG.md"
+
+[tool.uv]
+required-environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/langchain_backend_microsandbox"]
